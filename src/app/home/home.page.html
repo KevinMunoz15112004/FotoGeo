@@ -1,0 +1,23 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Foto + Ubicación</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-button expand="full" (click)="tomarFotoGeo()">Tomar foto + ubicación</ion-button>
+
+  <div *ngIf="fotoGeo">
+    <ion-card>
+      <img [src]="fotoGeo.imageWebPath" *ngIf="fotoGeo.imageWebPath" />
+      <ion-card-content>
+        <p>Latitud: {{ fotoGeo.lat }}</p>
+        <p>Longitud: {{ fotoGeo.lng }}</p>
+        <p>
+          <a [href]="fotoGeo.mapsLink" target="_blank">Ver en Google Maps</a>
+        </p>
+        <p>Archivo guardado: {{ fotoGeo.filename }}</p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
